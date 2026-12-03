@@ -121,7 +121,7 @@ export default function ProjectDialog({
             key={current.image}
             src={assetUrl(current.image)}
             sizes="(max-width: 760px) 85vw, 926px"
-            alt={`واجهة ${current.title}`}
+            alt={current.image.endsWith(".svg") ? `غلاف توضيحي لمشروع ${current.title}` : `معاينة ${current.title}`}
             eager
           />
           <button

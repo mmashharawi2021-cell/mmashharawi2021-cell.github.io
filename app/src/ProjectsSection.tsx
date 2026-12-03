@@ -91,7 +91,7 @@ export default function ProjectsSection({
               <ProgressiveImage
                 src={assetUrl(project.image)}
                 sizes="(max-width: 600px) 80vw, (max-width: 1000px) 46vw, 590px"
-                alt={`واجهة ${project.title}`}
+                alt={project.image.endsWith(".svg") ? `غلاف توضيحي لمشروع ${project.title}` : `معاينة ${project.title}`}
               />
               <span className="preview-action">
                 <ArrowUpLeft size={22} />
