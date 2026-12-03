@@ -334,7 +334,7 @@
       "type": "AI Organization Workspace",
       "category": "أنظمة الويب",
       "status": "إصدار تأسيسي",
-      "image": "assets/projects/nexus-ai-os.svg",
+      "image": "assets/projects/nexus-real.webp",
       "desc": "إضافة محلية لبرنامج VS Code لتنظيم فرق عمل برمجية تعتمد على أدوار وقوالب للذكاء الاصطناعي وإدارة بيانات المشاريع والأحداث.",
       "value": "تهيئة بيئة منظمة لتوزيع الأدوار وتوثيق العمل والمراجعة.",
       "caseStudy": {
@@ -416,7 +416,7 @@
       "type": "Remote Sensing Research",
       "category": "GIS والخرائط",
       "status": "بحث تطبيقي / قيد التطوير",
-      "image": "assets/projects/rubble-estimation.svg",
+      "image": "assets/projects/rubble-real.webp",
       "desc": "مشروع أكاديمي لدراسة التغيرات المرتبطة بأضرار المباني في شمال غزة باستخدام المرئيات الفضائية ونظم المعلومات الجغرافية، وتطوير منهجية لتقدير حجم وكتلة الركام.",
       "value": "يدعم بناء تقديرات قابلة للمراجعة مع توضيح الافتراضات وحدود الدقة.",
       "caseStudy": {
