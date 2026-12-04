@@ -818,3 +818,40 @@
     gap: 18px;
   }
 }
+
+/* Optional screenshots in a project case study. Space is reserved before loading. */
+.project-gallery {
+  margin-block: 26px;
+}
+.project-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block-start: 12px;
+}
+.project-gallery-grid figure {
+  margin: 0;
+  min-width: 0;
+}
+.project-gallery-preview {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.project-gallery-preview .progressive-image > img {
+  object-fit: contain;
+}
+.project-gallery-grid figcaption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-block-start: 6px;
+}
+@media (max-width: 600px) {
+  .project-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

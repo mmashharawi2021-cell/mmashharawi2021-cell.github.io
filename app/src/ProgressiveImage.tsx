@@ -6,21 +6,24 @@ export default function ProgressiveImage({
   alt,
   eager = false,
   sizes,
+  fullWidth = 1440,
 }: {
   src: string;
   alt: string;
   eager?: boolean;
   /** Rendered width hint; enables the 720w variant for project screenshots. */
   sizes?: string;
+  /** Pixel width of the full asset if different from the portfolio default. */
+  fullWidth?: number;
 }) {
   const image = useRef<HTMLImageElement>(null);
   const [status, setStatus] = useState<"loading" | "loaded" | "error">(
     "loading",
   );
-  // Project screenshots ship a 720px-wide copy next to the 1440px original.
+  // Project WebP screenshots ship a 720px-wide copy next to the full asset.
   const srcSet =
     sizes && /\/assets\/projects\/[^/]+\.webp$/.test(src)
-      ? `${src.replace(/\.webp$/, "-720.webp")} 720w, ${src} 1440w`
+      ? `${src.replace(/\.webp$/, "-720.webp")} 720w, ${src} ${fullWidth}w`
       : undefined;
   useEffect(() => {
     if (image.current?.complete) {

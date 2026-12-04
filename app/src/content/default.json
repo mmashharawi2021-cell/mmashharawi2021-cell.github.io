@@ -280,7 +280,32 @@
       "type": "Retail POS & Inventory",
       "category": "أنظمة الويب",
       "status": "قيد الاختبار / خاص",
-      "image": "assets/projects/herzallah-pos.svg",
+      "image": "assets/projects/herzallah-inventory.webp",
+      "imageWidth": 1269,
+      "imageAlt": "نافذة إضافة صنف وتحديد وحداته وأسعاره في برنامج حرز الله",
+      "gallery": [
+        {
+          "image": "assets/projects/herzallah-roles.webp",
+          "width": 1326,
+          "height": 743,
+          "caption": "اختيار دور المالك أو الكاشير",
+          "alt": "شاشة بدء البرنامج وزرّا الدخول للمالك والكاشير"
+        },
+        {
+          "image": "assets/projects/herzallah-backup.webp",
+          "width": 1919,
+          "height": 1079,
+          "caption": "إعدادات النسخ الاحتياطي المحلي والسحابي",
+          "alt": "إعدادات النسخ المشفّر، وبها خيارات حفظ نسخة محلية أو مزامنتها"
+        },
+        {
+          "image": "assets/projects/herzallah-restore.webp",
+          "width": 1919,
+          "height": 1079,
+          "caption": "استعادة النسخ ومراجعة سجلها",
+          "alt": "واجهة داكنة تعرض خيارات الاستعادة وسجل النسخ الاحتياطية"
+        }
+      ],
       "desc": "نظام نقاط بيع وإدارة مخزون محلي للمبيعات والمشتريات والمرتجعات والجرد، مع متابعة طرق الدفع وحسابات العملاء والموردين.",
       "value": "توحيد العمليات التجارية والمخزون والحسابات في تطبيق مكتبي يعمل محليًا.",
       "caseStudy": {

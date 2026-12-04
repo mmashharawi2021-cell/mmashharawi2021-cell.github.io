@@ -121,7 +121,8 @@ export default function ProjectDialog({
             key={current.image}
             src={assetUrl(current.image)}
             sizes="(max-width: 760px) 85vw, 926px"
-            alt={current.image.endsWith(".svg") ? `غلاف توضيحي لمشروع ${current.title}` : `معاينة ${current.title}`}
+            fullWidth={current.imageWidth}
+            alt={current.imageAlt ?? (current.image.endsWith(".svg") ? `غلاف توضيحي لمشروع ${current.title}` : `معاينة ${current.title}`)}
             eager
           />
           <button
@@ -173,6 +174,33 @@ export default function ProjectDialog({
               <span className="detail-label">{copy.contribution}</span>
               <p>{current.role}</p>
             </div>
+          )}
+          {!!current.gallery?.length && (
+            <section className="project-gallery" aria-labelledby="project-gallery-title">
+              <h3 id="project-gallery-title" className="detail-label">لقطات من البرنامج</h3>
+              <div className="project-gallery-grid">
+                {current.gallery.map((shot) => (
+                  <figure key={shot.image}>
+                    <a
+                      className="project-gallery-preview"
+                      href={assetUrl(shot.image)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${shot.caption}: عرض بالحجم الكامل في تبويب جديد`}
+                      style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+                    >
+                      <ProgressiveImage
+                        src={assetUrl(shot.image)}
+                        sizes="(max-width: 600px) 85vw, (max-width: 1000px) 42vw, 440px"
+                        fullWidth={shot.width}
+                        alt={shot.alt}
+                      />
+                    </a>
+                    <figcaption>{shot.caption} <ExternalLink size={14} aria-hidden="true" /></figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
           )}
           <div className="project-tech">
             <span className="detail-label">{copy.technologies}</span>
