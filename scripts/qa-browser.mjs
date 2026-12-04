@@ -289,7 +289,7 @@ try {
         assert.match(await facebookLink.innerText(), /مشاهدة الفيديو الأصلي على Facebook/);
         const first = page.locator(".project-card").first();
         assert.match(await first.innerText(), /UN Field/);
-        assert.equal(await page.locator(".project-card").count(), 5);
+        assert.equal(await page.locator(".project-card").count(), 12);
         const extent = await page.evaluate(() => ({
           pageWidth: document.documentElement.clientWidth,
           scrollWidth: document.documentElement.scrollWidth,
@@ -323,7 +323,7 @@ try {
     const { context, page, errors } = await launchViewport(390, 844);
     try {
       const thumbnails = page.locator(".project-card .project-preview img");
-      assert.equal(await thumbnails.count(), 5, "Expected all five project cards");
+      assert.equal(await thumbnails.count(), 12, "Expected all twelve project cards");
       for (let i = 0; i < await thumbnails.count(); i++) {
         const thumbnail = thumbnails.nth(i);
         await thumbnail.scrollIntoViewIfNeeded();
@@ -366,14 +366,72 @@ try {
     }
   });
 
+  for (const [width, height, label] of [[390, 844, "mobile"], [1280, 900, "desktop"]]) {
+    await check(`Herzallah cover and screenshot gallery on ${label}`, async () => {
+      const context = await browser.newContext({
+        viewport: { width, height }, deviceScaleFactor: 2,
+        isMobile: label === "mobile", hasTouch: label === "mobile",
+        reducedMotion: "reduce",
+      });
+      const missed = [];
+      const requests = [];
+      const page = await context.newPage();
+      page.on("response", (response) => {
+        if (response.url().includes("/herzallah-") && !response.ok()) missed.push(response.url());
+      });
+      page.on("request", (request) => { if (request.url().includes("/herzallah-")) requests.push(request.url()); });
+      await context.addInitScript(() => sessionStorage.setItem("portfolio-traced-r13-intro-v2", "seen"));
+      const open = page.getByRole("button", { name: "عرض تفاصيل نظام إدارة المبيعات والمشتريات", exact: true });
+      const cover = open.locator("img");
+      try {
+        await page.goto(base, { waitUntil: "domcontentloaded" });
+        await open.scrollIntoViewIfNeeded();
+        await cover.evaluate(img => img.decode());
+        assert.match(await cover.evaluate(img => img.currentSrc),
+          label === "mobile" ? /herzallah-inventory-720\.webp$/ : /herzallah-inventory\.webp$/);
+        assert.ok(!requests.some(url => /herzallah-(roles|backup|restore)/.test(url)),
+          "Details images must not be requested before opening the project");
+        await open.click();
+        const gallery = page.getByRole("region", { name: "لقطات من البرنامج" });
+        await gallery.waitFor();
+        assert.equal(await gallery.locator("figure").count(), 3);
+        assert.equal((await gallery.locator(".project-gallery-grid").evaluate(grid =>
+          getComputedStyle(grid).gridTemplateColumns)).split(" ").length, label === "mobile" ? 1 : 2);
+        for (const [index, name] of ["roles", "backup", "restore"].entries()) {
+          const link = gallery.getByRole("link").nth(index);
+          const img = link.locator("img");
+          await link.scrollIntoViewIfNeeded();
+          await img.evaluate(el => el.decode());
+          assert.equal(await img.getAttribute("loading"), "lazy");
+          assert.ok(await img.getAttribute("alt"));
+          assert.match(await img.evaluate(el => el.currentSrc), new RegExp(`herzallah-${name}${label === "mobile" ? "-720" : ""}\\.webp$`));
+          assert.ok((await link.getAttribute("href")).endsWith(`herzallah-${name}.webp`));
+        }
+        const fullImage = context.waitForEvent("page");
+        await gallery.getByRole("link").last().click();
+        const imageTab = await fullImage;
+        try {
+          await imageTab.locator("img").evaluate(img => img.decode());
+          assert.equal(await imageTab.locator("img").evaluate(img => img.naturalWidth), 1919);
+        } finally { await imageTab.close(); }
+        await gallery.locator("figure").first().scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `${output}/herzallah-gallery-${label}.png` });
+        await page.keyboard.press("Escape");
+        await gallery.waitFor({ state: "hidden" });
+        assert.ok(await open.evaluate(button => document.activeElement === button));
+        assert.deepEqual(missed, []);
+      } finally { await context.close(); }
+    });
+  }
+
   await check("Project filters, dialog navigation and Escape", async () => {
     const { context, page, errors } = await launchViewport(390, 844);
     try {
       const filters = page.locator(".filters button");
       await filters.nth(1).click();
-      assert.equal(await page.locator(".project-card").count(), 2, "GIS filter must show two projects");
+      assert.equal(await page.locator(".project-card").count(), 5, "GIS filter must show five projects");
       await filters.nth(0).click();
-      assert.equal(await page.locator(".project-card").count(), 5);
+      assert.equal(await page.locator(".project-card").count(), 12);
       await page.locator(".project-card").first().locator(".project-info h3 button").click();
       const dialog = page.locator("dialog.studio-dialog");
       await dialog.waitFor({ state: "visible" });
@@ -531,7 +589,7 @@ try {
       const hasCodecFallback = await player.locator(".featured-portfolio-video__fallback").count();
       assert.ok(hasAudioControl === 1 || hasCodecFallback === 1,
         "Video must offer a sound toggle or a supported-player fallback");
-      assert.equal(await page.locator(".project-card img[loading='lazy']").count(), 5);
+      assert.equal(await page.locator(".project-card img[loading='lazy']").count(), 12);
       assert.deepEqual(errors, []);
     } finally { await context.close(); }
   });

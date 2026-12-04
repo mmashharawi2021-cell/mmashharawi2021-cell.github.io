@@ -81,7 +81,9 @@ export default function ProjectsSection({
             key={project.id}
             style={{ animationDelay: `${index * 45}ms` }}
           >
-            <CardGlow src={assetUrl(project.image)} />
+            <CardGlow
+              src={assetUrl(project.imageWidth ? project.image.replace(/\.webp$/, "-720.webp") : project.image)}
+            />
             <button
               className="project-preview"
               onClick={() => onSelect(project)}
@@ -91,7 +93,8 @@ export default function ProjectsSection({
               <ProgressiveImage
                 src={assetUrl(project.image)}
                 sizes="(max-width: 600px) 80vw, (max-width: 1000px) 46vw, 590px"
-                alt={`واجهة ${project.title}`}
+                fullWidth={project.imageWidth}
+                alt={project.imageAlt ?? (project.image.endsWith(".svg") ? `غلاف توضيحي لمشروع ${project.title}` : `معاينة ${project.title}`)}
               />
               <span className="preview-action">
                 <ArrowUpLeft size={22} />
