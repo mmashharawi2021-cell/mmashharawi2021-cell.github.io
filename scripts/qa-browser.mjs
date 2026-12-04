@@ -289,7 +289,7 @@ try {
         assert.match(await facebookLink.innerText(), /مشاهدة الفيديو الأصلي على Facebook/);
         const first = page.locator(".project-card").first();
         assert.match(await first.innerText(), /UN Field/);
-        assert.equal(await page.locator(".project-card").count(), 12);
+        assert.equal(await page.locator(".project-card").count(), 6);
         const extent = await page.evaluate(() => ({
           pageWidth: document.documentElement.clientWidth,
           scrollWidth: document.documentElement.scrollWidth,
@@ -323,7 +323,7 @@ try {
     const { context, page, errors } = await launchViewport(390, 844);
     try {
       const thumbnails = page.locator(".project-card .project-preview img");
-      assert.equal(await thumbnails.count(), 12, "Expected all twelve project cards");
+      assert.equal(await thumbnails.count(), 6, "Expected all six project cards");
       for (let i = 0; i < await thumbnails.count(); i++) {
         const thumbnail = thumbnails.nth(i);
         await thumbnail.scrollIntoViewIfNeeded();
@@ -429,9 +429,9 @@ try {
     try {
       const filters = page.locator(".filters button");
       await filters.nth(1).click();
-      assert.equal(await page.locator(".project-card").count(), 5, "GIS filter must show five projects");
+      assert.equal(await page.locator(".project-card").count(), 2, "GIS filter must show the two original GIS projects");
       await filters.nth(0).click();
-      assert.equal(await page.locator(".project-card").count(), 12);
+      assert.equal(await page.locator(".project-card").count(), 6);
       await page.locator(".project-card").first().locator(".project-info h3 button").click();
       const dialog = page.locator("dialog.studio-dialog");
       await dialog.waitFor({ state: "visible" });
@@ -589,7 +589,7 @@ try {
       const hasCodecFallback = await player.locator(".featured-portfolio-video__fallback").count();
       assert.ok(hasAudioControl === 1 || hasCodecFallback === 1,
         "Video must offer a sound toggle or a supported-player fallback");
-      assert.equal(await page.locator(".project-card img[loading='lazy']").count(), 12);
+      assert.equal(await page.locator(".project-card img[loading='lazy']").count(), 6);
       assert.deepEqual(errors, []);
     } finally { await context.close(); }
   });
